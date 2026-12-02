@@ -17,7 +17,7 @@
 1. **致命的瑕疵漏檢（False Negatives / 假陰性）**：通用提示詞缺乏專業準則，模型常將內部斷線、金屬變色或微米級崩裂視為正常現象。在基準測試中，標準零樣本的瑕疵召回率僅 **44.44%**，在金屬螺帽類別甚至達到 **0.0% 召回（缺陷全數漏檢）**，在製造業中將引發災難性的產品召回。
 2. **黑箱決策與不可審計性**：僅輸出模糊的二元標籤，無法指出違反哪一條規範或瑕疵具體坐標。
 
-**Rule-Grounded-MLLM-Anomaly** 提出**「正交原子化正常稽核規則（Orthogonal Atomic Normal Rules）引導之雙階段多模態推理架構」**。本專案已在 **Google Colab 免費 Tesla T4 GPU（16GB VRAM）** 上透過 4-bit NF4 量化成功加載 **`Qwen/Qwen2-VL-7B-Instruct`** 完成真實 MVTec-AD 工業樣本評估，並支援本機完全離線的 Mock 管線測試與圖表繪製。
+**Rule-Grounded-MLLM-Anomaly** 提出「正交原子化正常稽核規則（Orthogonal Atomic Normal Rules）引導之雙階段多模態推理架構」。本專案已在 **Google Colab 免費 Tesla T4 GPU（16GB VRAM）** 上透過 4-bit NF4 量化成功加載 **`Qwen/Qwen2-VL-7B-Instruct`** 完成真實 MVTec-AD 工業樣本評估，並支援本機完全離線的 Mock 管線測試與圖表繪製。
 
 ---
 
