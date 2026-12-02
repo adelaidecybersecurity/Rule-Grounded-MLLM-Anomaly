@@ -1,0 +1,887 @@
+[
+  {
+    "sample_id": "bottlenorm000",
+    "category": "bottle",
+    "ground_truth": "NORMAL",
+    "defect_type": "good",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 0.95,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows the top of a bottle. There are no visible cracks, chips, or other defects on the rim or the glass. The glass appears to be clear and smooth, with no signs of discoloration or contamination. Therefore, the object is likely to be normal.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The bottle appears to be in good condition with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "BOT-GEO-01",
+        "BOT-SUR-02",
+        "BOT-CON-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "BOT-GEO-01",
+          "check_dimension": "幾何與結構完整性",
+          "status": "FAIL",
+          "finding": "在瓶口邊緣有裂紋和凹陷，幾何形變",
+          "anomaly_region": "瓶口邊緣",
+          "severity": "High"
+        },
+        {
+          "rule_id": "BOT-SUR-02",
+          "check_dimension": "表面紋理與光潔度",
+          "status": "FAIL",
+          "finding": "玻璃表面有刮傷和細微裂紋",
+          "anomaly_region": "玻璃表面",
+          "severity": "Medium"
+        },
+        {
+          "rule_id": "BOT-CON-03",
+          "check_dimension": "異物污染與純潔度",
+          "status": "FAIL",
+          "finding": "瓶體內有深色污漬",
+          "anomaly_region": "瓶體內",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在本次工業玻璃瓶質量審核中，發現瓶口邊緣有裂紋和凹陷，幾何形變，玻璃表面有刮傷和細微裂紋，瓶體內有深色污漬。根據這些發現，最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "bottlenorm001",
+    "category": "bottle",
+    "ground_truth": "NORMAL",
+    "defect_type": "good",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows the top of a bottle. There are no visible cracks, chips, or other defects on the surface. The glass appears to be intact with no signs of breakage or deformation. The overall condition looks normal.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The bottle appears to be in good condition with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "BOT-GEO-01",
+        "BOT-SUR-02",
+        "BOT-CON-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "BOT-GEO-01",
+          "check_dimension": "幾何與結構完整性",
+          "status": "FAIL",
+          "finding": "在瓶口邊緣有裂紋和凹陷，幾何形變",
+          "anomaly_region": "瓶口邊緣",
+          "severity": "High"
+        },
+        {
+          "rule_id": "BOT-SUR-02",
+          "check_dimension": "表面紋理與光潔度",
+          "status": "FAIL",
+          "finding": "玻璃表面有刮傷和細微裂紋",
+          "anomaly_region": "玻璃表面",
+          "severity": "Medium"
+        },
+        {
+          "rule_id": "BOT-CON-03",
+          "check_dimension": "異物污染與純潔度",
+          "status": "FAIL",
+          "finding": "瓶體內有深色污漬",
+          "anomaly_region": "瓶體內",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在本次工業玻璃瓶質量審核中，發現瓶口邊緣有裂紋和凹陷，幾何形變，玻璃表面有刮傷和細微裂紋，瓶體內有深色污漬。根據這些發現，最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "bottleanom002",
+    "category": "bottle",
+    "ground_truth": "ANOMALY",
+    "defect_type": "broken_small",
+    "standard_zero_shot": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.95,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows the top of a bottle. There is a visible defect on the right side of the bottle's rim, where the material appears to be chipped or cracked. This is an anomaly that would typically be considered a defect in a manufacturing context.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The bottle has a defect that affects its structural integrity.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 33.33,
+      "evaluated_rule_ids": [
+        "BOT-GEO-01"
+      ],
+      "missing_rule_ids": [
+        "BOT-SUR-02",
+        "BOT-CON-03"
+      ],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "BOT-GEO-01",
+          "check_dimension": "幾何與結構完整性",
+          "status": "FAIL",
+          "finding": "在玻璃瓶的側邊發現有裂紋，違反了幾何與結構完整性規範。",
+          "anomaly_region": "玻璃瓶的側邊",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在本次品質審核中，發現玻璃瓶的幾何與結構完整性存在問題，違反了幾何與結構完整性規範，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "bottleanom003",
+    "category": "bottle",
+    "ground_truth": "ANOMALY",
+    "defect_type": "broken_small",
+    "standard_zero_shot": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.95,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows the top view of a bottle. There is a visible defect on the inner surface of the bottle, which appears to be a crack or a piece of debris. This is not a typical feature of a normal bottle.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The bottle has a visible defect on its inner surface, indicating it is not normal.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "BOT-GEO-01",
+        "BOT-SUR-02",
+        "BOT-CON-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "BOT-GEO-01",
+          "check_dimension": "幾何與結構完整性",
+          "status": "FAIL",
+          "finding": "在瓶口邊緣發現裂紋，影響幾何輪廓完整性。",
+          "anomaly_region": "瓶口邊緣",
+          "severity": "High"
+        },
+        {
+          "rule_id": "BOT-SUR-02",
+          "check_dimension": "表面紋理與光潔度",
+          "status": "PASS",
+          "finding": "玻璃表面透光均勻光潔，無刮傷、細微裂紋、擦傷摩擦痕跡或表面磨損。",
+          "anomaly_region": "None",
+          "severity": "None"
+        },
+        {
+          "rule_id": "BOT-CON-03",
+          "check_dimension": "異物污染與純潔度",
+          "status": "PASS",
+          "finding": "瓶體內外表面潔淨純潔，無任何外來雜質顆粒、深色污漬、油污或不明附著物。",
+          "anomaly_region": "None",
+          "severity": "None"
+        }
+      ],
+      "conclusion_summary": "在幾何與結構完整性檢查中發現裂紋，導致瓶口邊緣完整性受損，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "bottleanom004",
+    "category": "bottle",
+    "ground_truth": "ANOMALY",
+    "defect_type": "broken_small",
+    "standard_zero_shot": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows the top of a bottle. There is a visible defect on the inner rim, which appears to be a small piece of material or debris. This is likely an anomaly as it is not a typical feature of a bottle's inner rim.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The bottle has an anomaly due to a piece of material or debris on the inner rim.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "BOT-GEO-01",
+        "BOT-SUR-02",
+        "BOT-CON-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "BOT-GEO-01",
+          "check_dimension": "幾何與結構完整性",
+          "status": "FAIL",
+          "finding": "在瓶口邊緣發現裂紋和凹陷",
+          "anomaly_region": "瓶口邊緣",
+          "severity": "High"
+        },
+        {
+          "rule_id": "BOT-SUR-02",
+          "check_dimension": "表面紋理與光潔度",
+          "status": "FAIL",
+          "finding": "瓶口邊緣有刮傷和細微裂紋",
+          "anomaly_region": "瓶口邊緣",
+          "severity": "Medium"
+        },
+        {
+          "rule_id": "BOT-CON-03",
+          "check_dimension": "異物污染與純潔度",
+          "status": "FAIL",
+          "finding": "瓶口邊緣有異物",
+          "anomaly_region": "瓶口邊緣",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在本次工業玻璃瓶質量審核中，發現瓶口邊緣存在裂紋、凹陷、刮傷和細微裂紋，以及異物污染，違反了幾何與結構完整性、表面紋理與光潔度和異物污染與純潔度的規範，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "cablenorm000",
+    "category": "cable",
+    "ground_truth": "NORMAL",
+    "defect_type": "good",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 0.95,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a cross-section of a cable with three insulated conductors. The conductors appear to be made of copper and are neatly arranged within their respective insulation colors (blue, green/yellow, and brown). There are no visible signs of damage, such as frayed insulation, exposed conductors, or irregularities in the insulation layers. The conductors are uniformly arranged, indicating that the cable is likely in good condition.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The cable appears to be in good condition with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 33.33,
+      "evaluated_rule_ids": [
+        "CAB-INS-01"
+      ],
+      "missing_rule_ids": [
+        "CAB-CON-03",
+        "CAB-STR-02"
+      ],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "CAB-INS-01",
+          "check_dimension": "外層絕緣層完整性",
+          "status": "FAIL",
+          "finding": "絕緣層表面有異物附著，可能導致絕緣性能下降。",
+          "anomaly_region": "絕緣層表面",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在本次工業線纜品質審核中，發現絕緣層表面有異物附著，違反了外層絕緣層完整性規範，導致整體品質評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "cablenorm001",
+    "category": "cable",
+    "ground_truth": "NORMAL",
+    "defect_type": "good",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows three cross-sections of cables. Each cable has a different color and is made up of multiple copper wires. The copper wires appear to be uniformly arranged and there are no visible signs of damage, such as frayed edges or exposed insulation. The cables are enclosed in a protective outer layer, which appears to be intact. Based on this analysis, the cables appear to be in good condition and there are no visible defects.\n\nFinal Verdict:",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The cables are in good condition with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 33.33,
+      "evaluated_rule_ids": [
+        "CAB-INS-01"
+      ],
+      "missing_rule_ids": [
+        "CAB-CON-03",
+        "CAB-STR-02"
+      ],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "CAB-INS-01",
+          "check_dimension": "外層絕緣層完整性",
+          "status": "FAIL",
+          "finding": "絕緣皮表面不均勻，有灼燒燻黑痕跡",
+          "anomaly_region": "絕緣皮表面",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在檢查中發現絕緣皮表面不均勻，有灼燒燻黑痕跡，違反了外層絕緣層完整性規則，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "cableanom002",
+    "category": "cable",
+    "ground_truth": "ANOMALY",
+    "defect_type": "missing_wire",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a cross-section of a cable with three insulated wires. The insulation appears to be intact, and the wires inside are properly insulated. There are no visible signs of damage, such as cuts, burns, or fraying. The wires are neatly arranged, and there is no indication of any internal defects or anomalies. Therefore, the cable appears to be in good condition.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The cable is in good condition with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "CAB-INS-01",
+        "CAB-STR-02",
+        "CAB-CON-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "CAB-INS-01",
+          "check_dimension": "外層絕緣層完整性",
+          "status": "FAIL",
+          "finding": "絕緣層表面有異物附著，可能為化學附著物或灼燒痕跡",
+          "anomaly_region": "絕緣層表面",
+          "severity": "Low"
+        },
+        {
+          "rule_id": "CAB-STR-02",
+          "check_dimension": "線材幾何形態與對齊",
+          "status": "FAIL",
+          "finding": "線芯內部有斷股凸起，可能導致電流分配不均",
+          "anomaly_region": "線芯內部",
+          "severity": "Medium"
+        },
+        {
+          "rule_id": "CAB-CON-03",
+          "check_dimension": "表面清潔度與雜質",
+          "status": "FAIL",
+          "finding": "絕緣層表面有異物附著，可能為化學附著物或灼燒痕跡",
+          "anomaly_region": "絕緣層表面",
+          "severity": "Low"
+        }
+      ],
+      "conclusion_summary": "根據檢查結果，該工業線纜在絕緣層完整性、線材幾何形態與對齊以及表面清潔度與雜質方面均存在異常，因此被評定為異常狀態。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "cableanom003",
+    "category": "cable",
+    "ground_truth": "ANOMALY",
+    "defect_type": "missing_wire",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a cross-section of a cable with three distinct color-coded wires. The wires appear to be insulated and properly arranged. The insulation looks intact with no visible signs of damage or degradation. The wires inside each color-coded section appear to be of the same size and shape, indicating that they are likely of the same type and size. There are no visible defects such as frayed insulation, exposed wires, or misalignment of the wires. Therefore, based on the visual inspection, the cable appears to be normal.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The cable cross-section is normal with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "CAB-INS-01",
+        "CAB-STR-02",
+        "CAB-CON-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "CAB-INS-01",
+          "check_dimension": "外層絕緣層完整性",
+          "status": "FAIL",
+          "finding": "絕緣層表面有灼燒痕跡，部分區域有裂紋和裸露的銅芯",
+          "anomaly_region": "絕緣層表面",
+          "severity": "High"
+        },
+        {
+          "rule_id": "CAB-STR-02",
+          "check_dimension": "線材幾何形態與對齊",
+          "status": "FAIL",
+          "finding": "線芯內部有斷股凸起，線身走向不自然",
+          "anomaly_region": "線芯內部",
+          "severity": "Medium"
+        },
+        {
+          "rule_id": "CAB-CON-03",
+          "check_dimension": "表面清潔度與雜質",
+          "status": "FAIL",
+          "finding": "絕緣皮表面有灼燒痕跡和油漬",
+          "anomaly_region": "絕緣皮表面",
+          "severity": "Low"
+        }
+      ],
+      "conclusion_summary": "該工業線纜在絕緣層完整性、線材幾何形態與對齊以及表面清潔度與雜質方面均存在異常，因此被評定為異常狀態。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "cableanom004",
+    "category": "cable",
+    "ground_truth": "ANOMALY",
+    "defect_type": "missing_wire",
+    "standard_zero_shot": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a cross-section of a cable with three insulated wires. The wires appear to be of different colors and materials. The yellow wire has a significant defect, with a large hole in the insulation, exposing the inner core. The blue and brown wires have no visible defects. Based on this analysis, the cable has an anomaly due to the large hole in the yellow wire's insulation.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The cable has a significant defect in the yellow wire's insulation, making it abnormal.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 33.33,
+      "evaluated_rule_ids": [
+        "CAB-INS-01"
+      ],
+      "missing_rule_ids": [
+        "CAB-CON-03",
+        "CAB-STR-02"
+      ],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "CAB-INS-01",
+          "check_dimension": "外層絕緣層完整性",
+          "status": "FAIL",
+          "finding": "金屬線芯裸露",
+          "anomaly_region": "金屬線芯裸露區域",
+          "severity": "High"
+        }
+      ],
+      "conclusion_summary": "在工業線纜的外層絕緣層完整性檢查中，發現金屬線芯裸露，違反了CAB-INS-01規則，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "metal_nutnorm000",
+    "category": "metal_nut",
+    "ground_truth": "NORMAL",
+    "defect_type": "good",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a metal nut with a central hole and four flanges. The nut appears to be made of a metallic material, possibly steel or brass, based on its color and texture. There are no visible cracks, deformations, or other defects that would indicate an anomaly. The surface looks smooth and consistent with no signs of wear or damage.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The metal nut is free from defects and appears to be in good condition.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.8,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "NUT-HEX-01",
+        "NUT-THD-02",
+        "NUT-SUR-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "NUT-HEX-01",
+          "check_dimension": "六角外觀幾何輪廓",
+          "status": "FAIL",
+          "finding": "頂點稜角不明晰，厚度不均勻，有缺角和崩邊",
+          "anomaly_region": "頂點",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-THD-02",
+          "check_dimension": "內螺紋完整性與清潔",
+          "status": "FAIL",
+          "finding": "內孔壁螺紋牙紋不清晰，有崩裂平牙和鐵屑金屬殘渣卡阻",
+          "anomaly_region": "內孔壁",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-SUR-03",
+          "check_dimension": "表面品質與耐蝕狀態",
+          "status": "FAIL",
+          "finding": "上支承端面有氧化鏽斑，六側面有毛刺和黑斑凹坑",
+          "anomaly_region": "上支承端面和六側面",
+          "severity": "Medium"
+        }
+      ],
+      "conclusion_summary": "金屬螺帽在六角外觀幾何輪廓、內螺紋完整性與清潔、表面品質與耐蝕狀態方面均存在異常，因此被評定為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "metal_nutnorm001",
+    "category": "metal_nut",
+    "ground_truth": "NORMAL",
+    "defect_type": "good",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 0.95,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a metal nut with a central hole and four flanges. The nut appears to be made of a metallic material, possibly steel or brass, with a greenish patina on its surface. The flanges are evenly spaced and appear to be symmetrical. There are no visible cracks, deformations, or other defects that would indicate an anomaly. The nut looks to be in good condition.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The metal nut is in good condition with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.9,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "NUT-HEX-01",
+        "NUT-THD-02",
+        "NUT-SUR-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "NUT-HEX-01",
+          "check_dimension": "六角外觀幾何輪廓",
+          "status": "FAIL",
+          "finding": "頂點稜角不明晰，厚度不均勻，有缺角和崩邊",
+          "anomaly_region": "頂點",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-THD-02",
+          "check_dimension": "內螺紋完整性與清潔",
+          "status": "FAIL",
+          "finding": "內孔壁螺紋牙紋不清晰，有崩裂平牙和鐵屑金屬殘渣卡阻",
+          "anomaly_region": "內孔壁",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-SUR-03",
+          "check_dimension": "表面品質與耐蝕狀態",
+          "status": "FAIL",
+          "finding": "上支承端面有氧化鏽斑，六側面有毛刺和黑斑凹坑",
+          "anomaly_region": "上支承端面和六側面",
+          "severity": "Medium"
+        }
+      ],
+      "conclusion_summary": "The metal nut fails to meet the normal standards across multiple critical dimensions, including geometric symmetry, internal thread quality, and surface finish. The overall status is classified as 'ANOMALY'.",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "metal_nutanom002",
+    "category": "metal_nut",
+    "ground_truth": "ANOMALY",
+    "defect_type": "color",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a metal nut with a central hole and four flanges. The nut appears to be made of a metallic material, possibly brass or bronze, given the greenish patina. There are no visible cracks, deformations, or other defects that would indicate an anomaly. The surface looks uniform with no signs of wear or damage.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The metal nut is free from defects and appears to be in good condition.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.8,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "NUT-HEX-01",
+        "NUT-THD-02",
+        "NUT-SUR-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "NUT-HEX-01",
+          "check_dimension": "六角外觀幾何輪廓",
+          "status": "FAIL",
+          "finding": "頂點稜角不明晰，厚度不均勻，有缺角和崩邊",
+          "anomaly_region": "頂點",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-THD-02",
+          "check_dimension": "內螺紋完整性與清潔",
+          "status": "PASS",
+          "finding": "內孔壁螺紋牙紋清晰均勻旋進，無崩裂平牙、鐵屑金屬殘渣卡阻或螺紋損壞",
+          "anomaly_region": "無",
+          "severity": "None"
+        },
+        {
+          "rule_id": "NUT-SUR-03",
+          "check_dimension": "表面品質與耐蝕狀態",
+          "status": "FAIL",
+          "finding": "上支承端面有氧化鏽斑，六側面有毛刺和黑斑凹坑",
+          "anomaly_region": "上支承端面和六側面",
+          "severity": "Medium"
+        }
+      ],
+      "conclusion_summary": "在本次精密六角金屬螺帽的品質檢測中，頂點稜角不明晰，厚度不均勻，有缺角和崩邊，上支承端面有氧化鏽斑，六側面有毛刺和黑斑凹坑，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "metal_nutanom003",
+    "category": "metal_nut",
+    "ground_truth": "ANOMALY",
+    "defect_type": "color",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 1.0,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a metal nut with a central hole and four flanges. The nut appears to be made of metal, likely steel or aluminum, based on its color and texture. There are no visible cracks, deformations, or other defects on the surface of the nut. The flanges are evenly spaced and appear to be symmetrical. The central hole is round and appears to be of the correct size for the nut to fit into a corresponding bolt or screw. Therefore, based on the visual inspection, the nut appears to be normal with no defects.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The metal nut is normal with no defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.8,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "NUT-HEX-01",
+        "NUT-THD-02",
+        "NUT-SUR-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "NUT-HEX-01",
+          "check_dimension": "六角外觀幾何輪廓",
+          "status": "FAIL",
+          "finding": "頂點稜角有輕微崩邊",
+          "anomaly_region": "頂點",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-THD-02",
+          "check_dimension": "內螺紋完整性與清潔",
+          "status": "PASS",
+          "finding": "內孔壁螺紋牙紋清晰均勻旋進",
+          "anomaly_region": "None",
+          "severity": "None"
+        },
+        {
+          "rule_id": "NUT-SUR-03",
+          "check_dimension": "表面品質與耐蝕狀態",
+          "status": "FAIL",
+          "finding": "上支承端面有輕微氧化鏽斑",
+          "anomaly_region": "上支承端面",
+          "severity": "Medium"
+        }
+      ],
+      "conclusion_summary": "在本次品質審核中，金屬螺帽在六角外觀幾何輪廓和表面品質與耐蝕狀態方面存在異常，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  },
+  {
+    "sample_id": "metal_nutanom004",
+    "category": "metal_nut",
+    "ground_truth": "ANOMALY",
+    "defect_type": "color",
+    "standard_zero_shot": {
+      "overall_status": "NORMAL",
+      "confidence_score": 0.95,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "The image shows a metal nut with a central hole and four flanges. The nut appears to be made of a metallic material, likely steel or aluminum, based on its color and texture. There are no visible cracks, deformations, or other defects on the surface of the nut. The flanges are evenly spaced and appear to be symmetrical. The central hole is round and appears to be of uniform size. There are no signs of wear or damage that would indicate an anomaly. Therefore, the nut is likely to be normal.",
+      "rule_audit_trail": [],
+      "conclusion_summary": "The metal nut is normal with no visible defects.",
+      "parse_errors": []
+    },
+    "rule_grounded_audit": {
+      "overall_status": "ANOMALY",
+      "confidence_score": 0.8,
+      "is_valid_json": true,
+      "rule_compliance_rate": 100.0,
+      "evaluated_rule_ids": [
+        "NUT-HEX-01",
+        "NUT-THD-02",
+        "NUT-SUR-03"
+      ],
+      "missing_rule_ids": [],
+      "unexpected_rule_ids": [],
+      "is_logically_consistent": true,
+      "thought_trace": "",
+      "rule_audit_trail": [
+        {
+          "rule_id": "NUT-HEX-01",
+          "check_dimension": "六角外觀幾何輪廓",
+          "status": "FAIL",
+          "finding": "頂點稜角不明晰，厚度不均勻，有缺角和崩邊",
+          "anomaly_region": "頂點",
+          "severity": "High"
+        },
+        {
+          "rule_id": "NUT-THD-02",
+          "check_dimension": "內螺紋完整性與清潔",
+          "status": "PASS",
+          "finding": "內孔壁螺紋牙紋清晰均勻旋進，無崩裂平牙、鐵屑金屬殘渣卡阻或螺紋損壞",
+          "anomaly_region": "無",
+          "severity": "None"
+        },
+        {
+          "rule_id": "NUT-SUR-03",
+          "check_dimension": "表面品質與耐蝕狀態",
+          "status": "FAIL",
+          "finding": "上支承端面有氧化鏽斑，六側面有毛刺和黑斑凹坑",
+          "anomaly_region": "上支承端面和六側面",
+          "severity": "Medium"
+        }
+      ],
+      "conclusion_summary": "在本次精密六角金屬螺帽的品質檢測中，頂點稜角不明晰，厚度不均勻，有缺角和崩邊，上支承端面有氧化鏽斑，六側面有毛刺和黑斑凹坑，因此最終評級為異常。",
+      "parse_errors": []
+    }
+  }
+]

@@ -1,0 +1,100 @@
+# ==============================================================================
+# Orthogonal Atomic Normal Rules for MVTec-AD Industrial Anomaly Auditing
+# Each rule represents an independent, atomic check dimension defining normal condition.
+# ==============================================================================
+
+categories:
+  bottle:
+    display_name: "Industrial Glass Bottle (工業玻璃瓶)"
+    rules:
+      - rule_id: "BOT-GEO-01"
+        category: "bottle"
+        check_dimension: "幾何與結構完整性 (Geometric Integrity)"
+        normal_criterion: "瓶身與瓶口邊緣平整連續，整體幾何輪廓對稱，無缺角、破裂、凹陷或幾何形變。"
+        severity_if_failed: "High"
+      - rule_id: "BOT-SUR-02"
+        category: "bottle"
+        check_dimension: "表面紋理與光潔度 (Surface Texture & Smoothness)"
+        normal_criterion: "玻璃表面透光均勻光潔，無刮傷、細微裂紋、擦傷摩擦痕跡或表面磨損。"
+        severity_if_failed: "Medium"
+      - rule_id: "BOT-CON-03"
+        category: "bottle"
+        check_dimension: "異物污染與純淨度 (Foreign Material Contamination)"
+        normal_criterion: "瓶體內外表面潔淨純淨，無任何外來雜質顆粒、深色污漬、油污或不明附著物。"
+        severity_if_failed: "High"
+
+  cable:
+    display_name: "Multicore Industrial Cable (多芯工業線纜)"
+    rules:
+      - rule_id: "CAB-INS-01"
+        category: "cable"
+        check_dimension: "外層絕緣層完整性 (Insulation Integrity)"
+        normal_criterion: "電纜外層橡膠絕緣保護套完整平滑，無切割、破皮、開裂或裸露內部銅芯金屬線。"
+        severity_if_failed: "High"
+      - rule_id: "CAB-STR-02"
+        category: "cable"
+        check_dimension: "線材幾何形態與對齊 (Structural Alignment & Shape)"
+        normal_criterion: "線身走向自然平順均勻，無非預期死折、擠壓扭曲、打結或線芯內部斷股凸起。"
+        severity_if_failed: "Medium"
+      - rule_id: "CAB-CON-03"
+        category: "cable"
+        check_dimension: "表面清潔度與雜質 (Surface Purity & Contamination)"
+        normal_criterion: "絕緣皮表面均勻，無外來化學附著物、灼燒燻黑痕跡、膠帶殘膠或明顯油漬。"
+        severity_if_failed: "Low"
+
+  capsule:
+    display_name: "Pharmaceutical Capsule (醫藥膠囊)"
+    rules:
+      - rule_id: "CAP-GEO-01"
+        category: "capsule"
+        check_dimension: "幾何輪廓與外觀對稱 (Geometric Symmetry)"
+        normal_criterion: "膠囊兩端半球形圓弧飽滿對稱，柱身筆直無凹陷、癟痕、膨脹或幾何壓損。"
+        severity_if_failed: "High"
+      - rule_id: "CAP-SUR-02"
+        category: "capsule"
+        check_dimension: "表面平整度與色澤 (Surface Smoothness & Color)"
+        normal_criterion: "膠囊明膠外殼光滑透亮，色澤均勻一致，無刮痕、壓印裂痕、氣泡或局部褪色斑塊。"
+        severity_if_failed: "Medium"
+      - rule_id: "CAP-ASM-03"
+        category: "capsule"
+        check_dimension: "組裝對齊與密合度 (Joint Alignment & Sealing)"
+        normal_criterion: "膠囊帽體與身體套合緊密到位，接縫處平整無縫隙、無歪斜裂開，無藥粉外溢殘留。"
+        severity_if_failed: "High"
+
+  screw:
+    display_name: "Threaded Fastener Screw (工業螺絲)"
+    rules:
+      - rule_id: "SCR-THD-01"
+        category: "screw"
+        check_dimension: "螺紋連續性與牙型 (Thread Geometry & Continuity)"
+        normal_criterion: "螺紋螺距均勻等距，牙型輪廓清晰銳利且連續完整，無滑牙、崩齒、變形或撞傷凹損。"
+        severity_if_failed: "High"
+      - rule_id: "SCR-HED-02"
+        category: "screw"
+        check_dimension: "頭部外形與驅動槽 (Head & Drive Integrity)"
+        normal_criterion: "螺絲頭部外緣圓整無崩邊，頂部驅動槽型（十字/內六角等）完整規整無磨損或金屬毛刺。"
+        severity_if_failed: "Medium"
+      - rule_id: "SCR-SUR-03"
+        category: "screw"
+        check_dimension: "表面金屬質地與防護 (Surface Finish & Rust)"
+        normal_criterion: "金屬鍍層光澤均勻，無氧化腐蝕鏽斑、淬火裂紋或深層劃傷痕跡。"
+        severity_if_failed: "Medium"
+
+  metal_nut:
+    display_name: "Precision Metal Nut (精密六角金屬螺帽)"
+    rules:
+      - rule_id: "NUT-HEX-01"
+        category: "metal_nut"
+        check_dimension: "六角外觀幾何輪廓 (Hexagonal Geometry)"
+        normal_criterion: "六角對邊平行均稱，頂點稜角分明且厚度均勻一致，無缺角、崩邊或外力擠壓變形。"
+        severity_if_failed: "High"
+      - rule_id: "NUT-THD-02"
+        category: "metal_nut"
+        check_dimension: "內螺紋完整性與清潔 (Internal Thread Quality)"
+        normal_criterion: "內孔壁螺紋牙紋清晰均勻旋進，無崩裂平牙、鐵屑金屬殘渣卡阻或螺紋損壞。"
+        severity_if_failed: "High"
+      - rule_id: "NUT-SUR-03"
+        category: "metal_nut"
+        check_dimension: "表面品質與耐蝕狀態 (Surface Finish & Corrosion)"
+        normal_criterion: "上下支承端面與六側面均勻平整，無氧化鏽斑、毛刺、黑斑凹坑或嚴重油污污染。"
+        severity_if_failed: "Medium"
