@@ -11,70 +11,100 @@
 
 ---
 
-## 📖 專案概述 (Overview)
+## Abstract
 
-在工業自動化視覺質檢（Industrial Visual Inspection）領域，傳統深度學習依賴海量瑕疵樣本進行監督訓練，然而新產品冷啟動或小批量訂製場景中瑕疵極度稀缺。近年通用多模態大模型（MLLM / VLM）雖具備零樣本（Zero-Shot）泛化潛力，但直接落地工業產線時面臨致命挑戰：
-1. **致命的瑕疵漏檢（False Negatives / 假陰性）**：通用提示詞缺乏專業準則，模型常將內部斷線、金屬變色或微米級崩裂視為正常現象。在基準測試中，標準零樣本的瑕疵召回率僅 **44.44%**，在金屬螺帽類別甚至達到 **0.0% 召回（缺陷全數漏檢）**，在製造業中將引發災難性的產品召回。
-2. **黑箱決策與不可審計性**：僅輸出模糊的二元標籤，無法指出違反哪一條規範或瑕疵具體坐標。
-
-**Rule-Grounded-MLLM-Anomaly** 提出「正交原子化正常稽核規則（Orthogonal Atomic Normal Rules）引導之雙階段多模態推理架構」。本專案已在 **Google Colab 免費 Tesla T4 GPU（16GB VRAM）** 上透過 4-bit NF4 量化成功加載 **`Qwen/Qwen2-VL-7B-Instruct`** 完成真實 MVTec-AD 工業樣本評估，並支援本機完全離線的 Mock 管線測試與圖表繪製。
+General-purpose vision-language models are attractive for zero-shot industrial inspection, but under generic prompts they often accept defective parts as normal. We propose Rule-Grounded Audit, which injects orthogonal atomic "normality rules" for each object category into the prompt and enforces a two-phase protocol: rule-by-rule reasoning followed by a schema-constrained JSON verdict with a per-rule audit trail. On 15 MVTec-AD test images (9 anomalous, 6 normal) with 4-bit Qwen2-VL-7B-Instruct on a T4 GPU, recall rises from 44.44% to 100% and rule compliance reaches 82.22%. However, the model labels all 15 images anomalous: precision falls to 60%, equal to the anomaly prevalence, so the gain does not yet show discrimination. We attribute this all-positive bias to the absence of a reference image and propose golden-sample comparison as future work.
 
 ---
 
-## 🏛️ 系統架構圖 (System Architecture)
+## 1. 研究動機與問題定義 (Motivation & Problem Formulation)
+
+### 1.1 研究動機
+在工業自動化視覺質檢（Industrial Visual Inspection）領域，傳統深度學習依賴海量瑕疵樣本進行監督訓練，然而新產品冷啟動或小批量訂製場景中瑕疵極度稀缺。通用多模態大模型（MLLM / VLM）雖具備零樣本（Zero-Shot）泛化潛力，但直接落地產線時面臨兩項挑戰：
+
+1. **瑕疵漏檢（False Negatives / 假陰性）**：通用提示詞缺乏專業準則，模型常將內部斷線、金屬變色或微小崩裂視為正常現象。在本研究的基準測試中，標準零樣本的瑕疵召回率僅 **44.44%**（9 個瑕疵樣本漏檢 5 個），金屬螺帽類別召回率為 **0.0%**。對「零漏檢（Zero Escape）」要求嚴格的精密製造而言，漏檢瑕疵品流向客戶的代價遠高於誤判。
+2. **黑箱決策與不可審計性**：模型僅輸出模糊的二元標籤，無法指出違反哪一條規範或瑕疵位於何處，品質工程師無從追溯判定依據。
+
+### 1.2 問題定義
+給定待測影像 $`I`$ 與物件類別 $`c`$，在**不使用任何瑕疵訓練樣本**的零樣本設定下，輸出二元判定 $`y \in \{\text{NORMAL}, \text{ANOMALY}\}`$ 以及可追溯的逐條規則審計紀錄。本研究探討：**將領域知識顯式編碼為原子化的「正常規則」並注入提示詞，能否在不微調模型的前提下降低漏檢，並讓判定理由可被稽核？**
+
+---
+
+## 2. 系統架構與核心方法 (Methodology)
 
 ![System Architecture](assets/architecture.png)
 
-### 核心處理階段：
-1. **Input & Modality Ingestion**：輸入待檢測工業影像（MVTec-AD 真實測試集）與類別名稱，完全零樣本（Zero-Shot），不需瑕疵訓練樣本。
-2. **Orthogonal Atomic Rules Base (`configs/atomic_rules.yaml`)**：預先定義各物件類別在幾何輪廓、表面光潔度、內部組裝與異物清潔等正交維度的客觀正常準則。
-3. **Dual Prompting Engine (`src/prompts/rule_prompt_builder.py`)**：支援 Standard Zero-Shot（基準線）與 Rule-Grounded Audit Prompt（注入原子規則清單與二階段強制協定）。
-4. **Dual Execution Engine (`src/models/qwen_vl_runner.py`)**：支援 Colab T4 GPU 4-bit NF4 量化真實推論（顯存占用僅約 5.5GB）及本機離線 `--mock` 模擬測試。
-5. **Two-Phase Cognitive Reasoning Protocol**：
-   - **Phase 1: `<thought>` 審計鏈**：逐條核對規則，進行特徵對照與 PASS/FAIL 邏輯推演。
-   - **Phase 2: 嚴格結構化 JSON 輸出**：輸出包含各規則審計明細、瑕疵區域與總結的 JSON。
-6. **Robust Parser & Compliance Verifier (`src/parser/audit_parser.py`)**：正則修復語法缺陷，並計算客觀的「規則遵循率（Rule Compliance Rate）」。
-7. **Explainable Industrial Verdict**：產出透明可追溯、符合品質工程標準的結構化稽核報告。
+### 2.1 處理流程
+1. **Input & Modality Ingestion**：輸入待檢測工業影像（MVTec-AD 真實測試集）與類別名稱，完全零樣本，不需瑕疵訓練樣本。
+2. **Orthogonal Atomic Rules Base**（[`configs/atomic_rules.yaml`](configs/atomic_rules.yaml)）：預先定義各物件類別在幾何輪廓、表面光潔度、內部組裝與異物清潔等正交維度的客觀正常準則。
+3. **Dual Prompting Engine**（[`src/prompts/rule_prompt_builder.py`](src/prompts/rule_prompt_builder.py)）：支援 Standard Zero-Shot（基準線）與 Rule-Grounded Audit Prompt（注入原子規則清單與二階段強制協定）。
+4. **Dual Execution Engine**（[`src/models/qwen_vl_runner.py`](src/models/qwen_vl_runner.py)）：支援 Colab T4 GPU 4-bit NF4 量化真實推論（顯存占用約 5.5GB）及本機離線 `--mock` 模擬測試。
+5. **Robust Parser & Compliance Verifier**（[`src/parser/audit_parser.py`](src/parser/audit_parser.py)）：以正則修復輸出語法缺陷，並計算「規則遵循率（Rule Compliance Rate）」。
+6. **Explainable Industrial Verdict**：產出可追溯的結構化稽核報告。
+
+### 2.2 正交原子規則庫設計
+針對 MVTec-AD 工業物件（bottle, cable, capsule, screw, metal_nut）解構出互不重疊的客觀判定條件（如瓶身對稱性、表面刮傷、電纜線芯斷股、螺帽內螺紋牙型等）。每條規則只描述一個檢查維度的「正常」狀態，使模型的判斷可以逐條對應、逐條稽核。
+
+### 2.3 兩階段認知審計協定
+- **Phase 1：`<thought>` 審計鏈**：逐條核對規則，進行特徵對照與 PASS / FAIL 推演；
+- **Phase 2：嚴格結構化 JSON 輸出**：輸出各規則審計明細、瑕疵區域與總結。
+- **聚合規則**：任一規則為 FAIL，總體判定一票否決為 `ANOMALY`。
+
+### 2.4 算力適配
+整合 `transformers` + `BitsAndBytesConfig`（NF4, FP16 compute），將 `Qwen/Qwen2-VL-7B-Instruct` 的顯存占用壓縮至約 5.5GB，可在免費 Colab T4 上執行。
 
 ---
 
-## 🌟 STAR 專案說明 (STAR Methodology)
+## 3. 實驗設計與量化分析 (Experimental Evaluation & Analysis)
 
-### 🎯 Situation (情境與痛點)
-工業精密製造對瑕疵「零容忍（Zero Escape Tolerance）」。然而通用多模態大模型進行標準零樣本推論時，受限於提示詞模糊，傾向給出過於寬鬆的「正常」判定。在真實 MVTec-AD 測試中，標準零樣本雖然看似 Precision 達到 100%，但 **Recall 僅 44.44%（9 個真實瑕疵樣本中漏檢了 5 個，金屬螺帽瑕疵全軍覆沒）**。在產線上，漏檢瑕疵品流向客戶意味著鉅額索賠與品牌危機。
+### 3.1 實驗設定
+- **模型**：`Qwen/Qwen2-VL-7B-Instruct`（4-bit NF4 量化）
+- **硬體**：Google Colab Tesla T4 GPU（16GB VRAM）
+- **資料**：MVTec-AD 真實測試影像 15 張（bottle / cable / metal_nut 各 5 張；共 6 張良品、9 張瑕疵品），單張輸入、**不提供參考良品圖（Reference-free）**
+- **對照組**：Standard Zero-Shot（無規則之通用提示詞）
+- **原始輸出**：[`experiments/eval_results.json`](experiments/eval_results.json)、[`experiments/sample_audit_trails.json`](experiments/sample_audit_trails.json)
 
-### 📋 Task (任務與目標)
-1. **達成瑕疵零漏檢（100% Recall）**：建立正交原子規則框架，打破模型的黑箱寬鬆判定，強制逐項過篩。
-2. **真實 7B 多模態模型算力適配**：在免費 Google Colab Tesla T4 GPU（16GB VRAM）上，以 4-bit 量化實現在地化真實推論。
-3. **結構化審計日誌與防偽歸因**：產出具備繁體中文條款、缺陷區域坐標與嚴重程度的可信報告。
+### 3.2 總體指標
 
-### 🛠️ Action (具體行動與技術架構)
-1. **正交原子規則庫設計 (`configs/atomic_rules.yaml`)**：
-   - 針對 MVTec-AD 工業物件（bottle, cable, capsule, screw, metal_nut）解構出互不重疊的客觀判定條件（如瓶身對稱性、表面刮傷、電纜線芯斷股、螺帽內螺紋牙型等）。
-2. **兩階段認知審計協定 (`src/prompts/rule_prompt_builder.py`)**：
-   - 設計提示詞強制模型執行：Phase 1 `<thought>` 逐項核查 -> Phase 2 輸出嚴格合法 JSON。若任一規則為 FAIL，總體判定一票否決為 `ANOMALY`。
-3. **Colab T4 (4-bit NF4) 真實部署與本機雙模式 (`src/models/qwen_vl_runner.py`)**：
-   - 整合 `transformers` + `BitsAndBytesConfig` (NF4, FP16 compute)，成功將 7B 參數量級的 `Qwen/Qwen2-VL-7B-Instruct` 顯存壓縮至 5.5GB 順暢運行於 Colab T4。
-4. **解析器容錯與遵循率審計 (`src/parser/audit_parser.py`)**：
-   - 自動修復 LLM 結尾多餘逗號、標籤遺失等問題，並計算實際規則審查比例。
-5. **Golden Sample 雙圖視覺對照機制分析**：
-   - 深入診斷單圖超審查引發假陽性的根因，提出雙圖視覺基準對照機制（Dual-Image Comparison），奠定後續產線最佳化路徑。
+![Metrics Comparison](assets/metrics_comparison.png)
 
-### 🚀 Result (成果與真實量化突破)
-- **瑕疵召回率劇增 +55.56%（達 100.0% 零漏檢）**：真實 15 張 MVTec-AD 測試影像中，9/9 瑕疵全數命中，徹底消除了標準零樣本漏檢 55% 瑕疵的重大產線風險。
-- **綜合 F1-Score 躍升 +13.46%（61.54% -> 75.00%）**：金屬螺帽類別 F1-Score 從 0.0% 提升至 75.0%。
-- **高規則遵循率**：真實 7B 模型之 Rule Compliance Rate 達 **82.22%**，JSON Schema 有效率 100.0%。
+| 評估維度 (Evaluation Metric) | Standard Zero-Shot (Baseline) | Rule-Grounded Audit (Ours) | 差異 (Delta) | 解讀 |
+| :--- | :---: | :---: | :---: | :--- |
+| **準確率 (Accuracy)** | 66.67% | **60.00%** | -6.67% | 受全陽性偏移影響 |
+| **精確率 (Precision)** | 100.00% | **60.00%** | -40.00% | 等於測試集異常比例（9/15），見 3.3 |
+| **召回率 (Recall)** | 44.44% | **100.00%** | **+55.56%** | 9/9 瑕疵品皆判為異常 |
+| **F1-Score** | 61.54% | **75.00%** | +13.46% | 與「全部判異常」的常數分類器相同 |
+| **規則遵循率 (Rule Compliance)** | N/A | **82.22%** | —— | 大部分原子規則有被逐條執行 |
+| **JSON 格式有效率 (Schema Validity)**| 100.00% | **100.00%** | —— | 結構化輸出皆可解析 |
+| **平均推論延遲 (Latency)** | 10.55s | 22.88s | +12.33s | 雙階段推理之計算成本 |
 
----
+**混淆矩陣**（TP / FP / TN / FN）：Standard Zero-Shot 為 4 / 0 / 6 / 5；Rule-Grounded Audit 為 9 / 6 / 0 / 0。
 
-## 🔬 真實繁體中文 JSON Audit Trail 實例對比 (Colab T4 真實推論)
+### 3.3 All-Positive Bias（全陽性偏移）
+**在 15 張無參考圖（Reference-free）的測試中，Rule-Grounded Audit 產生了 All-Positive Bias——將 15 張影像全部判為異常，導致 Recall 為 100%，但 Precision 降至 60%。** 這項結果必須如實解讀：
 
+1. **Recall 的提升不代表具備鑑別能力**：Specificity（良品正確放行率）為 0%，6 張良品無一被正確放行。60% 的 Precision 恰好等於測試集的異常比例（9/15），75% 的 F1 也與「一律判為異常」的常數分類器完全相同。因此在這組資料上，相對基準線的 Recall / F1 增益，**尚不能**作為模型能區分良品與瑕疵品的證據。
+2. **偏移在各類別一致出現**：bottle、cable、metal_nut 三類的結果皆為 TP = 3、FP = 2、TN = 0，顯示這是方法層面的系統性偏移，而非單一類別的特例。
+3. **可能成因**：
+   - **缺乏視覺參考錨點**：單圖輸入時，模型不知道「正常產線工件的公差與紋理」長什麼樣子，容易把正常的光影反射、鑄造紋理或背景反光解讀為刮傷或凹陷。
+   - **提示詞框架與一票否決的累積效應**：規則清單要求模型逐條「找問題」，再以任一 FAIL 即判異常的方式聚合。若每條規則的誤判機率為 $`p`$，$`k`$ 條規則下良品被誤判的機率為 $`1-(1-p)^k`$，會隨規則數量快速累積。
+4. **工程意涵**：在產線上，漏檢的代價通常遠高於誤判（誤判只需送人工複檢），因此高 Recall 仍有實務價值；但一個把所有工件都送複檢的系統並沒有降低人工負擔，必須先解決全陽性偏移，方法才算可用。
+
+### 3.4 類別細部表現 (Category Breakdown)
+
+| 工業類別 (Category) | 樣本數 (Normal / Anomaly) | Standard Zero-Shot F1 | Rule-Grounded Audit F1 | 規則遵循率 (Compliance) | 觀察 |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Bottle (玻璃瓶)** | 2 / 3 | 100.00% | **75.00%** | 86.67% | 瑕疵全數檢出，2 張良品皆被誤判 |
+| **Cable (工業電纜)** | 2 / 3 | 50.00% | **75.00%** | 60.00% | 基準線漏檢 2 個瑕疵；規則審計全數檢出，但良品皆被誤判 |
+| **Metal Nut (金屬螺帽)** | 2 / 3 | 0.00% | **75.00%** | 100.00% | 基準線瑕疵全數漏檢；規則審計全數檢出，但良品皆被誤判 |
+
+### 3.5 質性分析：Audit Trail 實例
 以下實例直接擷取自 Google Colab T4 GPU 跑出之真實日誌 [`experiments/sample_audit_trails.json`](experiments/sample_audit_trails.json)：
 
-### 案例 1：電纜線芯缺失 (Sample: `cableanom002`, Defect: `missing_wire`)
-> **對比關鍵**：標準零樣本產生了嚴重的**假陰性（False Negative / 漏檢）**，以為線纜完好無損；而規則引導精準抓出內部斷股！
+#### 案例 1：電纜線芯缺失 (Sample: `cableanom002`, Defect: `missing_wire`)
+> **對比關鍵**：標準零樣本產生了嚴重的**假陰性（False Negative / 漏檢）**，以為線纜完好無損；規則引導則判定為異常。
 
-#### ❌ Standard Zero-Shot（標準零樣本 — 嚴重漏檢）
+##### ❌ Standard Zero-Shot（標準零樣本 — 嚴重漏檢）
 ```json
 {
   "category": "cable",
@@ -85,7 +115,7 @@
 }
 ```
 
-#### ✅ Rule-Grounded Audit（規則引導審計 — 成功攔截瑕疵）
+##### ✅ Rule-Grounded Audit（規則引導審計 — 成功攔截瑕疵）
 ```json
 {
   "category": "cable",
@@ -124,7 +154,7 @@
 
 ---
 
-### 案例 2：玻璃瓶小裂紋 (Sample: `bottleanom003`, Defect: `broken_small`)
+#### 案例 2：玻璃瓶小裂紋 (Sample: `bottleanom003`, Defect: `broken_small`)
 
 ```json
 {
@@ -164,8 +194,8 @@
 
 ---
 
-### 案例 3：金屬螺帽異常變色 (Sample: `metal_nutanom002`, Defect: `color`)
-> **對比關鍵**：標準零樣本將金屬綠色鏽斑誤認為「金屬自然綠色光澤（greenish patina）」，判定為 Normal（F1 = 0%）；規則審計逐項對照表面品質規範，成功將其判定為 `ANOMALY`！
+#### 案例 3：金屬螺帽異常變色 (Sample: `metal_nutanom002`, Defect: `color`)
+> **對比關鍵**：標準零樣本將金屬綠色鏽斑誤認為「金屬自然綠色光澤（greenish patina）」，判定為 Normal（F1 = 0%）；規則審計逐項對照表面品質規範，判定為 `ANOMALY`。
 
 ```json
 {
@@ -203,22 +233,25 @@
 }
 ```
 
+
+> **觀察**：判定正確不代表理由正確。案例 1 的瑕疵類型為線芯缺失，但模型同時回報「絕緣層表面有異物」；案例 3 的瑕疵類型為變色，模型卻也回報「缺角和崩邊」。這些額外的 FAIL 很可能是超審查造成的虛假理由，與 3.3 的全陽性偏移相互印證——規則審計提高了「說出瑕疵」的傾向，但不保證指出的是真正的瑕疵。
+
 ---
 
-## 🔍 工業落地洞察：Golden Sample 雙圖視覺基準對照機制
+## 4. 錯誤邊界與未來研究方向 (Error Analysis & Future Research)
 
-在分析本次真實 GPU 數據時，我們發現了一項非常關鍵的工業工程現象：
-- **Standard Zero-Shot**: Accuracy 66.67%, Precision 100.0%, **Recall 44.44%**。
-- **Rule-Grounded Audit**: Accuracy 60.0%, Precision 60.0%, **Recall 100.0%**。
+### 4.1 主要錯誤來源
+- **全陽性偏移（3.3）**：無參考圖時的超審查，使所有良品皆被判為異常；
+- **虛假理由（3.5）**：即使最終判定正確，逐條審計中仍可能出現與真實瑕疵無關的 FAIL；
+- **規則遵循不均**：cable 類別的規則遵循率僅 60.00%，代表模型並未穩定地執行每一條規則。
 
-> ### 💡 為什麼 Precision 從 100% 下降至 60%？
-> 1. **單圖無參考基準的「超審查（Over-Scrutiny）」**：
->    在單張圖像零樣本輸入下，大模型缺乏對「正常產線工件公差與紋理」的視覺錨點。當被要求執行嚴格規則審查時，模型容易將正常光影反射、微小鑄造紋理或背景反光過度解讀為表面刮傷或幾何凹陷，從而產生假陽性（False Positive）。
-> 2. **製造業的權衡（Trade-off）**：
->    在產線檢驗中，**False Negative（漏檢）的代價百倍於 False Positive（誤判）**。漏檢代表不良品流入客戶引起產品召回；而誤判僅需進入二次人工/精密機台複檢。Rule-Grounded Audit 將 Recall 從 44.44% 提升至 100.0%，完全消除了漏檢風險。
+### 4.2 研究限制
+- **樣本規模**：僅 15 張影像、3 個類別（每類 5 張），所有百分比的信賴區間都很寬；結論需在完整 MVTec-AD 測試集上重新驗證。
+- **未調整決策門檻**：目前以「任一 FAIL 即異常」聚合，尚未探索「FAIL 數量 ≥ k」或依嚴重程度加權等聚合方式。
 
-### 🌟 解決方案：Golden Sample 雙圖視覺基準對照 (Dual-Image Comparison)
-為在保持 **100% Recall** 的同時將 Precision 提升回 **95%+**，專案提出**「黃金工件雙圖對照（Golden Sample Comparison）」機制**：
+### 4.3 未來方向：Golden Sample 雙圖視覺基準對照
+為了在維持高 Recall 的同時修正全陽性偏移，下一步規劃「黃金工件雙圖對照（Golden Sample Comparison）」機制：
+
 ```
            +-----------------------------------------------+
            |   Query Sample (待測工件) + Golden Sample (標準件) |
@@ -230,43 +263,17 @@
                                    v
              [Rule-by-Rule Differential Verification]
                  - 是光影正常公差？還是結構真實缺失？
-                                   |
-                                   v
-               100% Recall (零漏檢) + 95%+ Precision (極低誤報)
 ```
-- **機制原理**：在 Prompt 中同時輸入一張認證合格的 **Golden Sample (良品標準圖)** 與待測圖，引導模型進行差分對照（Differential Comparison）。模型有了正常基準後，能清晰分辨「光影自然漸層」與「真實裂紋破皮」，從根本上解決超審查問題。
+
+- **機制原理**：在提示詞中同時輸入一張認證合格的 Golden Sample（良品標準圖）與待測圖，引導模型進行差分對照（Differential Comparison），以區分「光影自然漸層」與「真實裂紋破損」。
+- **預期效果（尚未驗證）**：在不犧牲 Recall 的前提下提高 Specificity 與 Precision。此為研究假設，需以實驗確認。
+- **其他方向**：以驗證集校準聚合門檻、對每條規則的 PASS / FAIL 輸出信心分數，以及擴充至 capsule、screw 等其餘類別。
 
 ---
 
-## 📊 四維度真實量化實驗結果 (Colab T4 GPU: Qwen2-VL-7B-Instruct)
+## 附錄 A：快速執行指南 (Getting Started)
 
-![Metrics Comparison](assets/metrics_comparison.png)
-
-### 總體指標量化對比 (15 張真實 MVTec-AD 測試樣本)
-
-| 評估維度 (Evaluation Metric) | Standard Zero-Shot (Baseline) | Rule-Grounded Audit (Ours) | 相對增益 (Delta) | 工業價值與解讀 |
-| :--- | :---: | :---: | :---: | :--- |
-| **準確率 (Accuracy)** | 66.67% | **60.00%** | -6.67% | 受單圖無參考圖之假陽性影響 |
-| **精確率 (Precision)** | 100.00% | **60.00%** | -40.00% | 寧可誤抓複檢，絕不放過任何不良品 |
-| **召回率 (Recall)** | 44.44% | **100.00%** | **+55.56%** | **完美零漏檢！9/9 瑕疵品全數攔截** |
-| **F1-Score (綜合指標)** | 61.54% | **75.00%** | **+13.46%** | 整體綜合品質顯著超越基準線 |
-| **規則遵循率 (Rule Compliance)** | N/A | **82.22%** | —— | 真實 7B 模型精準落實大部分原子規則 |
-| **JSON 格式有效率 (Schema Validity)**| 100.00% | **100.00%** | —— | 100% 結構化解析成功，完全無格式崩潰 |
-| **平均推論延遲 (Latency)** | 10.55s | 22.88s | +12.33s | 雙階段 CoT 推理之計算換取高召回 |
-
-### 3 大類別細部表現 (Category Breakdown)
-
-| 工業類別 (Category) | 樣本數 (Normal / Anomaly) | Standard Zero-Shot F1 | Rule-Grounded Audit F1 | 規則遵循率 (Compliance) | 關鍵表現 |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| 🍾 **Bottle (玻璃瓶)** | 2 / 3 | 100.00% | **75.00%** | 86.67% | 瑕疵 100% 檢出，良品受光影些微誤判 |
-| 🔌 **Cable (工業電纜)** | 2 / 3 | 50.00% | **75.00%** (+25.0%) | 60.00% | 基準線漏檢 2 個瑕疵，規則審計全數抓出 |
-| ⚙️ **Metal Nut (金屬螺帽)** | 2 / 3 | 0.00% | **75.00%** (+75.0%) | 100.00% | **基準線 0% 全漏，規則審計徹底逆轉** |
-
----
-
-## ⚡ 快速執行指南 (Getting Started)
-
-### 模式 A：本機完全離線模式 (Local Offline Pipeline - 無須 GPU)
+### A.1 模式 A：本機完全離線模式 (Local Offline Pipeline - 無須 GPU)
 
 ```bash
 # 1. 建立並啟動 Python 虛擬環境
@@ -279,11 +286,11 @@ pip install pyyaml pytest matplotlib pillow
 # 3. 執行全套單元測試 (驗證規則載入、容錯解析器與 Mock 管線)
 pytest tests/test_pipeline.py -v
 
-# 4. 讀取真實評估數據繪製 300 DPI 高解析度圖表
+# 4. 讀取真實評估數據繪製圖表
 python experiments/plot_results.py
 ```
 
-### 模式 B：Google Colab 免費 T4 GPU 一鍵執行 (Real VLM Inference)
+### A.2 模式 B：Google Colab 免費 T4 GPU 一鍵執行 (Real VLM Inference)
 
 1. 打開 Google Colab 並開啟專案中的 [`notebooks/run_on_colab.ipynb`](notebooks/run_on_colab.ipynb)。
 2. 在頂部選單選擇 **「執行階段」->「變更執行階段類型」->「T4 GPU」**。
@@ -296,7 +303,7 @@ python experiments/plot_results.py
 
 ---
 
-## 📁 專案目錄結構 (Project Directory)
+## 附錄 B：專案目錄結構 (Project Directory)
 
 ```
 Rule-Grounded-MLLM-Anomaly/
@@ -304,8 +311,8 @@ Rule-Grounded-MLLM-Anomaly/
 ├── requirements.txt                # 完整依賴清單 (相容 Colab GPU 與本機模式)
 ├── README.md                       # 專案完整說明文件 (包含真實 GPU 評估數據與分析)
 ├── assets/
-│   ├── architecture.png            # 雙模式推理與稽核系統架構圖 (300 DPI)
-│   └── metrics_comparison.png      # 四維度量化對比長條圖 (300 DPI, 動態讀取 7B 模型)
+│   ├── architecture.png            # 雙模式推理與稽核系統架構圖
+│   └── metrics_comparison.png      # 四維度量化對比長條圖 (動態讀取 7B 模型)
 ├── configs/
 │   └── atomic_rules.yaml           # MVTec-AD 工業物件正交原子化正常稽核規則庫
 ├── src/
@@ -322,7 +329,7 @@ Rule-Grounded-MLLM-Anomaly/
 ├── experiments/
 │   ├── __init__.py
 │   ├── evaluate_mvtec.py           # MVTec-AD 零樣本評估管線 (--mock 與真實目錄雙支援)
-│   ├── plot_results.py             # 300 DPI 圖表繪製腳本 (動態模型標題與防重疊排版)
+│   ├── plot_results.py             # 圖表繪製腳本 (動態模型標題與防重疊排版)
 │   ├── eval_results.json           # Colab T4 GPU 真實量化指標輸出檔 (Qwen2-VL-7B)
 │   └── sample_audit_trails.json    # Colab T4 GPU 真實繁體中文 Audit Trail 實例
 ├── notebooks/
@@ -334,7 +341,7 @@ Rule-Grounded-MLLM-Anomaly/
 
 ---
 
-## 🔧 自訂稽核規則指南 (Custom Rules Guide)
+## 附錄 C：自訂稽核規則指南 (Custom Rules Guide)
 
 若需擴充新工業類別或微調審計準則，只需在 `configs/atomic_rules.yaml` 中新增類別條目：
 
@@ -354,7 +361,7 @@ categories:
 
 ---
 
-## 📜 參考文獻 (References)
+## 參考文獻 (References)
 
 - **MVTec-AD Benchmark**: Bergmann, P., et al. "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection." *CVPR 2019*.
 - **Qwen2-VL**: Wang, P., et al. "Qwen2-VL: To See the World More Clearly." *Alibaba Group, 2024*.
