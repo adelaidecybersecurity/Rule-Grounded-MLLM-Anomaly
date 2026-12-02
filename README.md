@@ -354,7 +354,7 @@ categories:
 
 ---
 
-## 📜 參考文獻與致謝 (References)
+## 📜 參考文獻 (References)
 
 - **MVTec-AD Benchmark**: Bergmann, P., et al. "MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection." *CVPR 2019*.
 - **Qwen2-VL**: Wang, P., et al. "Qwen2-VL: To See the World More Clearly." *Alibaba Group, 2024*.
